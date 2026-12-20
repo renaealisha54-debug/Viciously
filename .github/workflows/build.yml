@@ -43,6 +43,12 @@ jobs:
           key: buildozer-${{ hashFiles('buildozer.spec') }}
 
 
+      - name: Link stable Android build-tools
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p "$SDK"
+          ln -sfn "$ANDROID_HOME/build-tools" "$SDK/build-tools"
+
       - name: Build with buildozer
         run: buildozer -v android debug
 
